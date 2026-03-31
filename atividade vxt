@@ -1,0 +1,295 @@
+# =============================================================================
+# Lista de Exercícios – Estruturas de Repetição em Python
+# Disciplina: Programação I - Python
+# Instituição: Centro Universitário Santo Agostinho – UNIFSA
+# Professora: Ma. Heloisa Guimarães
+# =============================================================================
+
+# =============================================================================
+# EXERCÍCIO 1 – Gabarito: C) O valor final impresso será 10
+# contador percorre 1, 2, 3, 4 → soma = 1+2+3+4 = 10
+# =============================================================================
+print("=" * 50)
+print("EXERCÍCIO 1")
+print("=" * 50)
+
+contador = 1
+soma = 0
+
+while contador <= 4:
+    soma += contador
+    contador += 1
+
+print(soma)  # Saída: 10
+
+# =============================================================================
+# EXERCÍCIO 2 – Gabarito: B) I, II e IV
+# I.  Solicita exatamente 5 números (range(5))        → VERDADEIRO
+# II. Apenas números pares são somados (% 2 == 0)     → VERDADEIRO
+# III. Soma todos os números digitados                → FALSO (só os pares)
+# IV. Se só ímpares forem digitados, total será 0     → VERDADEIRO
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 2")
+print("=" * 50)
+
+total = 0
+
+for i in range(5):
+    numero = int(input("Digite um número: "))
+    if numero % 2 == 0:
+        total += numero
+
+print(total)
+
+# =============================================================================
+# EXERCÍCIO 3 – Gabarito: C) O break interrompe o laço quando a senha está correta
+# O else do while só executa se o loop terminar SEM break
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 3")
+print("=" * 50)
+
+tentativas = 0
+
+while tentativas < 3:
+    senha = input("Senha: ")
+    if senha == "1234":
+        print("Acesso permitido")
+        break
+    tentativas += 1
+else:
+    print("Acesso bloqueado")
+
+# =============================================================================
+# EXERCÍCIO 4 – Gabarito: B) 2 4 6 8
+# range(2, 10, 2) → começa em 2, vai até 9 (exclusive 10), passo 2
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 4")
+print("=" * 50)
+
+for i in range(2, 10, 2):
+    print(i)
+
+# =============================================================================
+# EXERCÍCIO 5 – Gabarito: C) 9
+# Ímpares em range(1,6): 1, 3, 5 → soma = 9
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 5")
+print("=" * 50)
+
+soma = 0
+
+for i in range(1, 6):
+    if i % 2 != 0:
+        soma += i
+
+print(soma)  # Saída: 9
+
+# =============================================================================
+# EXERCÍCIO 6 – Controle de Estoque
+# Simula o consumo de um insumo até zerar o estoque
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 6")
+print("=" * 50)
+
+estoque = int(input("Informe a quantidade inicial do insumo: "))
+
+print("\n--- Simulação de consumo ---")
+while estoque > 0:
+    estoque -= 1
+    print(f"Quantidade restante: {estoque} unidade(s)")
+
+print("Estoque zerado. Fim da simulação.")
+
+# =============================================================================
+# EXERCÍCIO 7 – Vendas da Semana
+# Coleta vendas diárias e exibe o total e o melhor dia
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 7")
+print("=" * 50)
+
+total = 0
+melhor_dia = 0
+melhor_venda = 0
+
+for dia in range(1, 8):
+    venda = float(input(f"Venda do Dia {dia}: R$ "))
+    total += venda
+    if venda > melhor_venda:
+        melhor_venda = venda
+        melhor_dia = dia
+
+print(f"\nTotal acumulado da semana: R$ {total:.2f}")
+print(f"Melhor dia: Dia {melhor_dia} com R$ {melhor_venda:.2f}")
+
+# =============================================================================
+# EXERCÍCIO 8 – Sistema de Autenticação
+# Permite até 3 tentativas de senha antes de bloquear
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 8")
+print("=" * 50)
+
+SENHA_CORRETA = "1234"
+tentativas = 0
+
+while tentativas < 3:
+    senha = input("Digite a senha: ")
+    if senha == SENHA_CORRETA:
+        print("Acesso concedido!")
+        break
+    tentativas += 1
+    restantes = 3 - tentativas
+    if restantes > 0:
+        print(f"Senha incorreta. Tentativas restantes: {restantes}")
+else:
+    print("Acesso bloqueado! Número máximo de tentativas atingido.")
+
+# =============================================================================
+# EXERCÍCIO 9 – Análise de Temperaturas
+# Coleta 10 temperaturas, calcula média e conta dias acima da média
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 9")
+print("=" * 50)
+
+temperaturas = []
+
+for dia in range(1, 11):
+    temp = float(input(f"Temperatura do Dia {dia}: "))
+    temperaturas.append(temp)
+
+media = sum(temperaturas) / 10
+dias_acima = sum(1 for t in temperaturas if t > media)
+
+print(f"\nMédia das temperaturas: {media:.1f}°C")
+print(f"Dias acima da média:    {dias_acima} dia(s)")
+
+# =============================================================================
+# EXERCÍCIO 10 – Validação de Entrada
+# Solicita um número entre 1 e 10 até receber um valor válido
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 10")
+print("=" * 50)
+
+numero = int(input("Digite um número entre 1 e 10: "))
+
+while numero < 1 or numero > 10:
+    print("Valor inválido! O número deve estar entre 1 e 10.")
+    numero = int(input("Tente novamente: "))
+
+print(f"Valor validado com sucesso: {numero}")
+
+# =============================================================================
+# EXERCÍCIO 11 – Pirâmide Simétrica
+# Desenha uma pirâmide centralizada usando loops aninhados
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 11")
+print("=" * 50)
+
+altura = int(input("Informe a altura da pirâmide: "))
+
+for i in range(1, altura + 1):
+    espacos = " " * (altura - i)
+    blocos  = "#" * (2 * i - 1)
+    print(espacos + blocos)
+
+# =============================================================================
+# EXERCÍCIO 12 – Verificador de Número Primo
+# Usa break para interromper a busca ao encontrar o primeiro divisor
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 12")
+print("=" * 50)
+
+numero = int(input("Digite um número inteiro positivo: "))
+
+primo = numero >= 2
+
+for i in range(2, numero):
+    if numero % i == 0:
+        primo = False
+        break  # interrompe imediatamente ao achar um divisor
+
+if primo:
+    print("Chave Válida (Primo)")
+else:
+    print("Chave Inválida (Composto)")
+
+# =============================================================================
+# EXERCÍCIO 13 – Planejamento de Aposentadoria
+# Calcula em quantos meses o saldo atinge o dobro do capital inicial
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 13")
+print("=" * 50)
+
+capital_inicial = float(input("Capital inicial: R$ "))
+aporte          = float(input("Aporte mensal: R$ "))
+taxa            = float(input("Taxa de juros mensal (%): ")) / 100
+
+meta  = capital_inicial * 2
+saldo = capital_inicial
+meses = 0
+
+print(f"\nMeta: R$ {meta:.2f} (dobro do capital inicial)")
+print("--- Evolução mensal ---")
+
+while saldo < meta:
+    saldo = saldo * (1 + taxa) + aporte
+    meses += 1
+    print(f"Mês {meses:>4}: R$ {saldo:,.2f}")
+
+anos            = meses // 12
+meses_restantes = meses % 12
+
+print(f"\nObjetivo atingido em {anos} ano(s) e {meses_restantes} mês(es).")
+print(f"Saldo final: R$ {saldo:,.2f}")
+
+# =============================================================================
+# EXERCÍCIO 14 – Sequência de Fibonacci (sem listas)
+# Usa apenas troca de variáveis dentro do loop
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 14")
+print("=" * 50)
+
+n = int(input("Quantos números da sequência de Fibonacci deseja visualizar? "))
+
+a = 1  # primeiro número
+b = 1  # segundo número
+
+for i in range(n):
+    if i < n - 1:
+        print(a, end=", ")
+    else:
+        print(a)       # último número sem vírgula
+    a, b = b, a + b    # troca de variáveis, sem usar listas
+
+# =============================================================================
+# EXERCÍCIO 15 – Soma de Dígitos (sem converter para string)
+# Usa // e % para desmontar o número dígito por dígito
+# =============================================================================
+print("\n" + "=" * 50)
+print("EXERCÍCIO 15")
+print("=" * 50)
+
+numero = int(input("Digite um número inteiro positivo: "))
+
+soma = 0
+n    = numero  # cópia para não perder o original
+
+while n > 0:
+    digito = n % 10   # pega o último dígito
+    soma  += digito
+    n     //= 10      # remove o último dígito
+
+print(f"Número digitado: {numero}")
+print(f"Soma dos dígitos: {soma}")
